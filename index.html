@@ -13,14 +13,14 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>
-html,body{margin:0;height:100%;background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif}
-#s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
-#s img{width:112px;height:112px;border-radius:26px;animation:b 1.6s ease-in-out infinite}
-@keyframes b{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.94);opacity:.75}}
-p{color:#98989F;font-size:15px;text-align:center;margin:0}
-input{width:100%;max-width:320px;box-sizing:border-box;background:#1C1C1E;border:1px solid #2C2C2E;border-radius:12px;color:#fff;font-size:17px;padding:14px}
-button{width:100%;max-width:320px;border:none;border-radius:14px;padding:14px;font-size:17px;font-weight:700;background:#65E4C4;color:#0B1018}
+<style id="ldr">
+html,body{margin:0;height:100%;background:#000}
+#s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;color:#fff;font-family:-apple-system,system-ui,sans-serif}
+#s img{width:112px;height:112px;border-radius:26px;animation:ldrb 1.6s ease-in-out infinite}
+@keyframes ldrb{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.94);opacity:.75}}
+#s p{color:#98989F;font-size:15px;text-align:center;margin:0}
+#s input{width:100%;max-width:320px;box-sizing:border-box;background:#1C1C1E;border:1px solid #2C2C2E;border-radius:12px;color:#fff;font-size:17px;padding:14px}
+#s button{width:100%;max-width:320px;border:none;border-radius:14px;padding:14px;font-size:17px;font-weight:700;background:#65E4C4;color:#0B1018}
 </style>
 </head>
 <body>
@@ -34,7 +34,7 @@ function key() {
   try { if (k) { localStorage.setItem('stackKey', k); } else { k = localStorage.getItem('stackKey') || ''; } } catch (e) { /* private mode */ }
   return k;
 }
-function show(html) { document.open(); document.write(html); document.close(); }
+function show(html) { var st = document.getElementById('ldr'); if (st) { st.remove(); } document.open(); document.write(html); document.close(); }
 function ask(msg) {
   document.getElementById('s').innerHTML = '<img src="icon-512.png" alt="Stack" style="animation:none"><p>' + msg + '</p>' +
     '<input id="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Key"><button id="go">Open</button>';
